@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture des Psaumes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: linear-gradient(to bottom right, #c2e9fb, #a1c4fd);
+    }
+    h1 {
+      text-align: center;
+      color: #2e3d49;
+      margin-bottom: 30px;
+    }
+    .psaume {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .psaume-title {
+      font-size: 1.1em;
+      color: #333;
+      flex: 1;
+    }
+    .play-button {
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .play-button img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../accueil/index.html" class="close-btn">❌</a> <br> 
+
+
+  <h1>Lecture des Psaumes</h1>
+
+  <!-- Liste des psaumes -->
+  <div class="psaume">
+      <div class="psaume-title">Psaume 3 - ô Eternel, que mes ennemis sont nombreux !... </div>
+    <button class="play-button" onclick="playAudio('psaume3')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 4 – Quand je crie, réponds-moi, Dieu de ma justice !...</div>
+    <button class="play-button" onclick="playAudio('psaume4')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 5 – Prête l'oreille à mes paroles, ô Eternel !...</div>
+    <button class="play-button" onclick="playAudio('psaume5')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 6 – Eternel ! ne me punis pas dans ta colère...</div>
+    <button class="play-button" onclick="playAudio('psaume6')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 7 – Eternel, mon Dieu ! je cherche en toi mon refuge... </div>
+    <button class="play-button" onclick="playAudio('psaume7')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 8 – Eternel, notre Seigneur ! Que ton nom est magnifique sur toute la terre !...</div>
+    <button class="play-button" onclick="playAudio('psaume8')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 12 – Combien de temps Seigneur vas-Tu m'oublier...</div>
+    <button class="play-button" onclick="playAudio('psaume12')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 15 – Garde moi mon Dieu...</div>
+    <button class="play-button" onclick="playAudio('psaume15')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 91 – Celui qui demeure  sous l'abri du Très-Haut repose à l'ombre du Tout-Puissant...</div>
+    <button class="play-button" onclick="playAudio('psaume91')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <div class="psaume">
+    <div class="psaume-title">Psaume 95, 100, 103 – Venez, chantons avec allégresse à l'Eternel !</div>
+    <button class="play-button" onclick="playAudio('psaume95')">
+      <img src="icons8_play_button_circled_64px_2.png" alt="Play">
+    </button>
+  </div>
+
+  <!-- Balises audio -->
+  <audio id="psaume3" src="Psaume_3_•__Implore_le_secours_divin,_le_bouclier_de_Dieu(48k).mp3"></audio>
+  <audio id="psaume4" src="Psaume_4_•_Contre_la_désespérance,_action_de_grâce_—_avant_de_dormir,_psaume_du_soir(48k).mp3"></audio>
+  <audio id="psaume5" src="Psaume_5_•_Pour_ne_pas_être_trompé_-_Psaume_du_matin(48k).mp3"></audio>
+  <audio id="psaume6" src="Psaume_6_•_Dans_la_nuit_du_désespoir____Pénitence,_Consolation_et_paix(256k).mp3"></audio>
+  <audio id="psaume7" src="Psaume_7_•_Prière_dans_la_persécution,_être_libéré_de_ses_ennemis(48k).mp3"></audio>
+  <audio id="psaume8" src="Psaume_8_•_La_Puissance_du_nom_divin_•_Prière_d_action_de_grâce(48k).mp3"></audio>
+  <audio id="psaume12" src="Psaume_12_•_Trouver_l_Espoir_en_Temps_de_Détresse(256k).mp3"></audio>
+  <audio id="psaume15" src="Psaume_15_•_CONFIANCE___PAIX___Garde-moi_mon_Dieu,_ma_chair_repose(48k).mp3"></audio>
+  <audio id="psaume91" src="Psaume__91_-_La_protection_de_Dieu.(48k).mp3"></audio>
+  <audio id="psaume95" src="Méditation_Psaumes_95,_100,_103(128k).mp3"></audio>
+
+  <script>
+    function playAudio(id) {
+      const audios = document.querySelectorAll("audio");
+      audios.forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+      document.getElementById(id).play();
+    }
+  </script>
+  
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prière du jour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 70px;
+      background: linear-gradient(to bottom, #e0f7fa, #fffde7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    
+
+    .contenu {
+      padding: 20px;
+      max-width: 800px;
+    }
+
+    .texte-priere {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    .boutons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .boutons button {
+      padding: 12px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      border-top: 1px solid #ccc;
+    }
+
+    .menu img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+.close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+       
+    }
+
+  </style>
+</head>
+<body>
+
+   <a href="index.html" class="close-btn">❌</a> <br> <br> <br> <br>
+
+  <div class="image" id="imagepriere">
+     <img src="esprit_s2.jpg" alt="jour" style="width: 100%; border-radius: 12px; height: 25vh;">
+  </div>
+ 
+  <div class="contenu">
+    <div class="texte-priere" id="priereTexte">
+      Viens, Esprit Saint,
+ remplis les cœurs de tes fidèles
+ et allume en eux le feu de ton amour. <br> <br>
+Esprit de lumière, éclaire mon chemin.
+ Esprit de force, soutiens mes pas.
+ Esprit de sagesse, enseigne-moi la vérité. <br>
+Viens habiter en moi,
+ purifie mon cœur de tout ce qui t’attriste,
+ et fais de moi un instrument de paix,
+ un témoin de la bonté du Père. <br> <br>
+Inspire mes paroles,
+ guide mes décisions,
+ embrase mon âme de ta présence vivante. <br> <br>
+Quand je suis faible, sois ma force. <br>
+ Quand je suis troublé, sois ma paix. <br>
+ Quand je suis dans le doute, sois ma lumière. <br> <br>
+Esprit Saint,
+ je t’ouvre les portes de ma vie.
+ Remplis-moi de tes dons,
+ et conduis-moi sur le chemin de la sainteté. <br>
+Viens Esprit Saint,
+ renouvelle la face de la terre,
+ et commence par mon cœur.  <br> <br>
+Amen.
+
+    </div>
+
+    <div class="boutons">
+      <button onclick="lirePriere()">▶ Lire à voix haute</button>
+      <button onclick="partager()">📤 Partager la prière</button>
+      <button onclick="terminer()">✔ Terminer</button>
+    </div>
+  </div>
+
+
+  <script>
+
+    function lirePriere() {
+      const texte = document.getElementById("priereTexte").textContent;
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(texte);
+      utterance.lang = 'fr-FR';
+      synth.speak(utterance);
+    }
+
+    function partager() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Prière au saint esrpit ',
+          text: document.getElementById("priereTexte").textContent,
+        });
+      } else {
+        alert("Partage non supporté sur ce navigateur.");
+      }
+    }
+
+    function terminer() {
+      alert("Merci pour ce moment de prière à l'esprit saint 😊");
+      window.location.href = "index.html"
+    }
+  </script>
+
+</body>
+</html>

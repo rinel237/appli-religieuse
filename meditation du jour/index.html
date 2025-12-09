@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Méditation du jour</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #d3f8e2, #ffffff);
+      padding: 20px;
+      margin: 0;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      color: #2e7d32;
+    }
+
+    #jour {
+      font-size: 20px;
+      color: #4caf50;
+    }
+
+    .audio-controls, .instrument-section {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .audio-controls button, .instrument-section img {
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .instrument-section img {
+      width: 60px;
+      height: 60px;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    .texte-meditation {
+      background-color: #f0fff4;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: justify;
+    }
+
+     .close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+       
+    }
+  </style>
+</head>
+<body>
+  <a href="../accueil/index.html" class="close-btn" onclick="alert('Si cette méditation vous a plus, aller à la page Accueil et noter-nous🙏😊')">❌</a> <br>
+  <header>
+    <h1>Méditation du jour 🧘♂️</h1>
+    <p id="jour"></p>
+  </header>
+
+  <div class="audio-controls">
+    <audio id="audioPrincipal" controls></audio>
+    <div>
+      <button onclick="rewind()">⏪ -10s</button>
+      <button onclick="document.getElementById('audioPrincipal').play()">▶️ Lecture</button>
+      <button onclick="forward()">⏩ +10s</button>
+    </div>
+  </div>
+
+  <div class="texte-meditation" id="texteMeditation"></div>
+
+  <div class="instrument-section">
+    <h3>Ambiance musicale :</h3>
+    <img src="eau.jpg" onclick="playInstrument('instrument1')" alt="instrument1" style="border-radius: 50%;">
+    <img src="piano.jpg" onclick="playInstrument('instrument2')" alt="instrument2" style="border-radius: 50%;">
+  </div>
+
+  <button  onclick="stopInstrument('instrument1')" style="  padding: 15px; background-color: #4caf50; color: white; font-size: 1rem; border: none; border-radius: 10px; cursor: pointer;">Arrêter l'ambiance1</button>
+  <button  onclick="stopInstrument('instrument2')" style="padding: 15px; background-color: #4caf50; color: white; font-size: 1rem; border: none; border-radius: 10px; cursor: pointer;">Arrêter l'ambiance2</button>
+
+  <audio id="instrument1" src="eaum.mp3"></audio>
+  <audio id="instrument2" src="pianos.mp3"></audio>
+   
+
+  <script>
+    const jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const date = new Date();
+    const jour = jours[date.getDay()];
+    document.getElementById('jour').textContent = "Nous sommes : " + jour;
+
+    const audios = {
+      lundi: "musique.mp3",
+      mardi: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      mercredi: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      jeudi: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+      vendredi: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+      samedi: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
+      dimanche: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"
+    };
+
+    const textes = {
+      lundi: "Aujourd'hui, prends un moment pour respirer profondément. Offre ta journée à Dieu et demande-lui de te guider.",
+      mardi: "Dieu marche avec toi. Que chaque pas soit une offrande de paix et d'amour.",
+      mercredi: "Reste calme et laisse ton esprit s'élever vers le ciel. Dieu est près.",
+      jeudi: "Rends grâce aujourd'hui. Chaque souffle est un don divin. Sois présent.",
+      vendredi: "Cherche le silence. C'est là que Dieu murmure les plus belles vérités.",
+      samedi: "Repose-toi en Dieu. Qu'il renforce ton corps et ton âme.",
+      dimanche: "Jour du Seigneur. Loue-le avec tout ton être et réjouis-toi dans sa paix."
+    };
+
+    document.getElementById('audioPrincipal').src = audios[jour];
+    document.getElementById('texteMeditation').textContent = textes[jour];
+
+    function rewind() {
+      const audio = document.getElementById('audioPrincipal');
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    }
+
+    function forward() {
+      const audio = document.getElementById('audioPrincipal');
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+    }
+
+    function playInstrument(id) {
+      const sound = document.getElementById(id);
+      sound.play();
+    }
+
+    function stopInstrument(id) {
+      const sound = document.getElementById(id);
+      sound.pause();
+    }
+  
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accueil Spirituel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+
+     @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 3;
+    }
+  }
+  
+  body {
+    animation: fadeIn 1.5s ease-in-out;
+  }
+
+    .header {
+      text-align: center;
+      background: url('IMAGE1.jpg') no-repeat center/cover;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      border-radius: 10px;
+      color: white;
+    }
+
+    .header h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      color: #ffeb3b;
+    }
+
+    .actions {
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .actions button {
+      padding: 15px;
+      background-color: #00bcd4;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .card p {
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 400px) {
+      .header h1 {
+        font-size: 1.2rem;
+      }
+
+      .header h2 {
+        font-size: 1rem;
+      }
+
+      .actions button {
+        font-size: 0.9rem;
+      }
+
+      .card p {
+        font-size: 0.9rem;
+      }
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #b2ebf2;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+    }
+
+    .bottom-nav img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h2>Bienvenue chers frère en Christ, profite pleinement de cette application,<br> ta vie se transformera</h2>
+    <h1>VIE SPIRITUEL ET FOI</h1>
+  </div>
+
+  <div class="actions">
+    <button  onclick="window.location.href = '../priere du jour/index.html'" style="cursor: pointer;">PRIERE DU JOUR</button>
+    <button  onclick="window.location.href = '../meditation du jour/index.html'" style="cursor: pointer;">MÉDITATION DU JOUR</button>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="window.location.href = '../choix de priere/index.html'" style="cursor: pointer;">
+      <img src="IMAGE2.jpg" alt="Prières">
+      <p>AUTRE PRIÈRES</p>
+    </div>
+    <div class="card" onclick="window.location.href = '../choix de méditation/index.html'" style="cursor: pointer;">
+      <img src="meditation_yoga_gallerylarge.jpg" alt="Méditation">
+      <p> AUTRES MÉDITATIONS</p>
+    </div>
+    <div class="card" onclick="window.location.href = '../Versets insprirant/index.html'" style="cursor: pointer;">
+      <img src="VERSET.jpg" alt="Louanges">
+      <p>VERSETS INSPIRANT DU JOUR</p>
+    </div>
+    <div class="card"  onclick="window.location.href = '../psaumes/index.html'" style="cursor: pointer;">
+      <img src="BIBLE.jpg" alt="Bible">
+      <p>ECOUTER LES PSAUMES</p>
+    </div>
+    <div class="card"  onclick="window.location.href = '../meditation/index.html'" style="cursor: pointer;">
+      <img src="../meditation/faute.jpg" alt="Lumière">
+      <p>7_Péchés sexuels grave dans
+         la bible</p>
+    </div>
+    <div class="card"  onclick="window.location.href = '../mon carnet/index.html'" style="cursor: pointer;">
+      <img src="carnet.jpg" alt="Connexion">
+      <p>MON CARNET SPIRITUEL</p>
+    </div>
+  </div>
+ <div class="actions">
+    <button  onclick="window.location.href = '../notation/index.html'" style="cursor: pointer;">NOTER-NOUS</button>
+  </div> <br> <br>
+
+   <div class="bottom-nav">
+    <img src="icons8_home_64px_4.png" alt="Accueil" onclick="window.location.href='#'">
+    <img src="icons8_pray_64px_3.png" alt="Prières" onclick="window.location.href='../choix de priere/index.html'">
+    <img src="icons8_shabbat_32px_1.png" alt="méditation" onclick="window.location.href='../choix de méditation/index.html'">
+    <img src="icons8_holy_bible_64px_4.png" alt="verset" onclick="window.location.href='../Versets insprirant/index.html'">
+    <img src="icons8_note_64px.png" alt="note" onclick="window.location.href='../mon carnet/index.html'">
+  </div>
+
+</body>
+</html>

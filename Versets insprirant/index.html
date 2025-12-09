@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verset du Jour</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a href="../accueil/index.html" class="close-btn">❌</a> <br>
+
+  <div class="container">
+    <h1>✨ Verset du Jour ✨</h1>
+    <div class="verse-box">
+      <p id="verse-text"></p>
+      <span id="verse-reference"></span>
+    </div>
+  </div>
+  <script src="verses.js"></script>
+
+   <div class="bottom-nav">
+    <img src="icons8_home_64px_4.png" alt="Accueil" onclick="window.location.href='../accueil/index.html'">
+    <img src="icons8_pray_64px_3.png" alt="Prières" onclick="window.location.href='../choix de priere/index.html'">
+    <img src="icons8_shabbat_32px_1.png" alt="Foi" onclick="window.location.href='../choix de méditation/index.html'">
+    <img src="icons8_holy_bible_64px_4.png" alt="Publications" onclick="window.location.href='#'">
+    <img src="icons8_note_64px.png" alt="Mon compte" onclick="window.location.href='../mon carnet/index.html'">
+  </div>
+</body>
+</html>
+
+ <style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+   background: linear-gradient(to bottom right, #c2e9fb, #a1c4fd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  padding: 30px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  max-width: 90%;
+}
+
+.verse-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f1f8e9;
+  border-radius: 15px;
+  font-size: 18px;
+  color: black;
+}
+
+#verse-reference {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+ .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #b2ebf2;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+    }
+
+    .bottom-nav img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+     .close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+       
+    }
+
+ </style>
+
+ <script>
+    const verses = [
+  { text: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique...", reference: "Jean 3:16" },
+  { text: "L'Éternel est mon berger: je ne manquerai de rien.", reference: "Psaume 23:1" },
+  { text: "Je puis tout par celui qui me fortifie.", reference: "Philippiens 4:13" },
+  { text: "Soyez forts et courageux. Ne craignez point...", reference: "Deutéronome 31:6" },
+  { text: "Heureux ceux qui ont faim et soif de la justice...", reference: "Matthieu 5:6" },
+  { text: "Confie-toi en l'Éternel de tout ton cœur...", reference: "Proverbes 3:5" },
+  { text: "Le Seigneur est proche de ceux qui ont le cœur brisé...", reference: "Psaume 34:18" },
+  { text: "Ne vous inquiétez de rien...", reference: "Philippiens 4:6" },
+  { text: "Ta parole est une lampe à mes pieds...", reference: "Psaume 119:105" },
+  { text: "Je suis le chemin, la vérité, et la vie.", reference: "Jean 14:6" },
+   { text: "Heureux les pauvres de coeur, car le royaume des cieux est à eux !", reference: "Matthieu 5:3" },
+    { text: "Soyez donc parfaits, comme votre Père céleste est parfait.", reference: "Matthieu 5:48" },
+     { text: "La crainte de l'Eternel est le commencement de la science...", reference: "Proverbes 1:7" },
+      { text: "Ne redoute ni une terreur soudaine, ni une attaque de la part des méchants.", reference: "Proverbes 4:25" },
+       { text: "Demandez, et l'on vous donnera; cherchez, et vous trouverez; frappez, et l'on vous ouvrira.", reference: "Matthieu 7:7" },
+  // Ajoute ici les autres versets jusqu'à plus de 100...
+];
+
+function getTodayIndex() {
+  const now = new Date();
+  const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  return dayOfYear % verses.length;
+}
+
+const todayVerse = verses[getTodayIndex()];
+document.getElementById("verse-text").textContent = todayVerse.text;
+document.getElementById("verse-reference").textContent = todayVerse.reference;
+
+ </script>

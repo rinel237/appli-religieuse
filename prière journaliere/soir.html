@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prière du jour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 70px;
+      background: linear-gradient(to bottom, #e0f7fa, #fffde7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    
+
+    .contenu {
+      padding: 20px;
+      max-width: 800px;
+    }
+
+    .texte-priere {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    .boutons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .boutons button {
+      padding: 12px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      border-top: 1px solid #ccc;
+    }
+
+    .menu img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+       
+    }
+
+  </style>
+</head>
+<body>
+
+  <a href="../priere du jour/index.html" class="close-btn">❌</a> <br> <br> <br> <br>
+
+
+  <div class="image">
+     <img src="soir.jpg" alt="jour" style="width: 100%; border-radius: 12px; height: 25vh;">
+  </div>
+ 
+  <div class="contenu">
+    <div class="texte-priere" id="priereTexte">
+      Chargement de la prière...
+    </div>
+
+    <div class="boutons">
+      <button onclick="lirePriere()">▶ Lire à voix haute</button>
+      <button onclick="partager()">📤 Partager la prière</button>
+      <button onclick="terminer()">✔ Terminer</button>
+    </div>
+  </div>
+
+
+  <script>
+    const prières = {
+      dimanche: "Seigneur, en ce jour de repos, je Te rends grâce pour la vie, pour ma famille, pour toutes Tes bénédictions. Que ce jour soit pour moi un temps de paix et de louange. Remplis mon cœur de Ton amour. Amen.",
+      lundi: "Seigneur, la journée s’achève et je viens à Toi, le cœur rempli de gratitude. Merci pour les grâces reçues, pour les rencontres, pour les forces données. Pardonne mes fautes, mes oublis, mes manques d’amour. Je Te confie mon repos, mes pensées, mes rêves. Protège ma maison, ceux que j’aime, et moi-même. En Toi je me repose, en paix je m’endors. Amen.",
+      mardi: "Seigneur, je Te rends grâce pour cette journée passée. Merci d’avoir été là dans le silence, dans les moments simples. Je Te remets mes soucis, mes erreurs, mes fatigues. Fais grandir en moi la foi, même dans les moments de doute. Que ma nuit soit paisible, et que demain je Te cherche encore. Amen.",
+      mercredi: "Seigneur, ce soir je m’abandonne à Toi. Tu as marché avec moi et je Te rends grâce. Je Te confie mes combats intérieurs, mes blessures secrètes. Viens me guérir et me renouveler pendant mon sommeil. Que ma nuit soit calme, mon cœur apaisé, mon âme réconfortée. Amen.",
+      jeudi: "Merci Seigneur pour ce jour vécu sous Ton regard. Je Te rends grâce pour tout ce qui a été bon, et je Te remets ce qui a été difficile. Aide-moi à m’endormir dans la confiance. Viens apaiser mes pensées, mes peurs, mes questions. Garde-moi cette nuit sous Ton aile. Amen.",
+      vendredi: "Seigneur Jésus, crucifié par amour, je viens à Toi ce soir. Merci pour Ton sacrifice et Ton pardon. Je T’ouvre mon cœur, même dans mes faiblesses. Purifie-moi, pardonne-moi, relève-moi. Que cette nuit soit pour moi un temps de repos en Ta présence. Amen.",
+      samedi: "Seigneur, merci pour cette journée. Je Te rends grâce pour la famille, les amis, et le calme du samedi soir. Prépare mon cœur à Te célébrer demain. Donne-moi un bon sommeil, et veille sur tous ceux qui souffrent cette nuit. Amen."
+    };
+
+    const jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const today = new Date();
+    const jour = jours[today.getDay()];
+    document.getElementById("priereTexte").textContent = prières[jour];
+
+    function lirePriere() {
+      const texte = document.getElementById("priereTexte").textContent;
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(texte);
+      utterance.lang = 'fr-FR';
+      synth.speak(utterance);
+    }
+
+    function partager() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Prière du jour',
+          text: document.getElementById("priereTexte").textContent,
+        });
+      } else {
+        alert("Partage non supporté sur ce navigateur.");
+      }
+    }
+
+    function terminer() {
+      alert("Merci pour ce moment de prière. Passé un excellente soirée !👌");
+      window.location.href ="../accueil/index.html"
+    }
+  </script>
+
+</body>
+</html>

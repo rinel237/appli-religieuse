@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Méditations du jour</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+       background: linear-gradient(to bottom,  #00bcd4, #bbdff1);
+    }
+
+    header img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 4px solid #fff;
+    }
+
+    .card {
+      background: #ffffffdd;
+      margin: 15px;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 150px;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #4458dc;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #e0eafc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      border-top: 1px solid #ccc;
+    }
+
+    .menu img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .container {
+      padding-bottom: 80px; /* Pour ne pas cacher le contenu avec la barre de menu */
+    }
+
+.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #b2ebf2;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+    }
+
+    .bottom-nav img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="meditation_yoga_gallerylarge.jpg" alt="Image haut"/>
+  </header>
+
+  <div class="container">
+    <!-- Carte 1 -->
+    <div class="card">
+      <img src="RELAXATION.png" alt="Méditation 1"/>
+      <h2>Méditation (Relaxation spirituelle)</h2>
+      <p>30 minutes de méditation sur la parole de Dieu</p>
+      <a href="../son_meditation/relaxation spirituelle.html" class="btn">Écouter</a>
+    </div>
+
+    <!-- Carte 2 -->
+    <div class="card">
+      <img src="anti.jpg" alt="Méditation 2"/>
+      <h2>Méditation du matin</h2>
+      <p>7_minutes de méditation pour s'assurer une belle journée</p>
+      <a href="../son_meditation/anti-stress.html" class="btn">Écouter</a>
+    </div>
+
+    <!-- Carte 3 -->
+    <div class="card">
+      <img src="100_v.jpg" alt="Méditation 3"/>
+      <h2>Méditation</h2>
+      <p>Méditer sur 100 verset de la bible (28 minutes de méditation)</p>
+      <a href="../son_meditation/100_versets.html" class="btn">Écouter</a>
+    </div>
+
+    <!-- Carte 4 -->
+    <div class="card">
+      <img src="moment.jpg" alt="Méditation 4"/>
+      <h2>Méditation</h2>
+      <p>2_minutes de méditation pour surmonter les moments difficiles</p>
+      <a href="../son_meditation/moment difficile.html" class="btn">Écouter</a>
+    </div>
+
+    <!-- Carte 5 -->
+    <div class="card">
+      <img src="pres.jpg" alt="Méditation 5"/>
+      <h2>Méditation</h2>
+      <p>Près de Dieu je peux etre tranquille (12 minutes de méditation)</p>
+      <a href="../son_meditation/pres_de_Dieu.html" class="btn">Écouter</a>
+    </div>
+
+    <!-- Carte 6 -->
+    <div class="card">
+      <img src="vive.jpg" alt="Méditation 6"/>
+      <h2>Méditation</h2>
+      <p>Vive le Seigneur (8 minutes de méditaton_psaume_146)</p>
+      <a href="../son_meditation/vive_le_seigneur.html" class="btn">Écouter</a>
+    </div>
+  </div>
+
+  <!-- Barre de menu -->
+  <div class="bottom-nav">
+    <img src="icons8_home_64px_4.png" alt="Accueil" onclick="window.location.href='../accueil/index.html'">
+    <img src="icons8_pray_64px_3.png" alt="Prières" onclick="window.location.href='../choix de priere/index.html'">
+    <img src="icons8_shabbat_32px_1.png" alt="méditation" onclick="window.location.href='#'">
+    <img src="icons8_holy_bible_64px_4.png" alt="verset" onclick="window.location.href='../Versets insprirant/index.html'">
+    <img src="icons8_note_64px.png" alt="note" onclick="window.location.href='../mon carnet/index.html'">
+  </div>
+
+</body>
+</html>

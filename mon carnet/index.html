@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mon Carnet Spirituel</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding-bottom: 80px;
+      background: #f9fbe7;
+    }
+
+    header {
+      background-color: #81c784;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.4em;
+      font-weight: bold;
+    }
+
+    .contenu {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      padding: 15px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      resize: vertical;
+      background-color: #fff;
+    }
+
+    .boutons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .boutons button {
+      flex: 1;
+      padding: 12px;
+      font-size: 1em;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+        
+     .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #b2ebf2;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+    }
+
+    .bottom-nav img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header>📝 Mon Carnet Spirituel</header>
+
+  <div class="contenu">
+    <textarea id="carnet" placeholder="Écris ici tes intentions de prière, tes pensées spirituelles, tes engagements, décisions, etc."></textarea>
+    <div class="boutons">
+      <button onclick="enregistrer()">💾 Enregistrer</button>
+      <button onclick="effacer()">🗑 Effacer</button>
+    </div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById("carnet");
+
+    // Charger depuis le localStorage
+    window.onload = () => {
+      const savedText = localStorage.getItem("monCarnetSpirituel");
+      if (savedText) {
+        textarea.value = savedText;
+      }
+    }
+
+    function enregistrer() {
+      localStorage.setItem("monCarnetSpirituel", textarea.value);
+      alert("Intentions enregistrées avec succès !");
+    }
+
+    function effacer() {
+      if (confirm("Voulez-vous vraiment effacer votre carnet ?")) {
+        textarea.value = "";
+        localStorage.removeItem("monCarnetSpirituel");
+      }
+    }
+  </script>
+   
+    <div class="bottom-nav">
+    <img src="icons8_home_64px_4.png" alt="Accueil" onclick="window.location.href='../accueil/index.html'">
+    <img src="icons8_pray_64px_3.png" alt="Prières" onclick="window.location.href='#'">
+    <img src="icons8_shabbat_32px_1.png" alt="Foi" onclick="window.location.href='../choix de méditation/index.html'">
+    <img src="icons8_holy_bible_64px_4.png" alt="Publications" onclick="window.location.href='../Versets insprirant/index.html'">
+    <img src="icons8_note_64px.png" alt="Mon compte" onclick="window.location.href='../mon carnet/index.html'">
+  </div>
+
+</body>
+</html>

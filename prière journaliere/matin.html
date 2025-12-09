@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prière du jour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 70px;
+      background: linear-gradient(to bottom, #e0f7fa, #fffde7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    
+
+    .contenu {
+      padding: 20px;
+      max-width: 800px;
+    }
+
+    .texte-priere {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    .boutons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .boutons button {
+      padding: 12px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      border-top: 1px solid #ccc;
+    }
+
+    .menu img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+.close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+       
+    }
+
+  </style>
+</head>
+<body>
+
+   <a href="../priere du jour/index.html" class="close-btn">❌</a> <br> <br> <br> <br>
+
+  <div class="image" id="imagepriere">
+     <img src="jour.jpg" alt="jour" style="width: 100%; border-radius: 12px; height: 25vh;">
+  </div>
+ 
+  <div class="contenu">
+    <div class="texte-priere" id="priereTexte">
+      Chargement de la prière...
+    </div>
+
+    <div class="boutons">
+      <button onclick="lirePriere()">▶ Lire à voix haute</button>
+      <button onclick="partager()">📤 Partager la prière</button>
+      <button onclick="terminer()">✔ Terminer</button>
+    </div>
+  </div>
+
+
+  <script>
+    const prières = {
+      dimanche: "Seigneur, en ce jour de fête, je Te loue ! Tu es ressuscité, Tu es vivant, Tu es mon espérance. Remplis-moi de Ta paix, renouvelle ma foi, et que cette journée soit pour moi un vrai sabbat, un moment de repos, de prière et de communion avec Toi. Amen.",
+      lundi: "Seigneur, en ce début de semaine, je Te rends grâce pour le souffle de vie que Tu m’as donné. Guide mes pas aujourd’hui, éclaire mes pensées, purifie mon cœur. Donne-moi la force d’accomplir ma mission avec amour et fidélité. Que je sois lumière pour ceux qui m’entourent. Garde-moi de l’impatience et des distractions inutiles. Je Te remets cette journée, mes projets, mes défis. Qu’en tout, Ton nom soit glorifié. Amen.",
+      mardi: "Père très bon, ce matin je me lève avec Toi dans mon cœur. Remplis-moi de patience, d’humilité et de confiance. Mets sur mes lèvres des paroles qui guérissent, dans mes gestes des signes d’amour. Je T’offre cette journée avec ses joies et ses combats. Que ta paix m’accompagne partout. Amen.",
+      mercredi: "Seigneur, en ce milieu de semaine, je T’élève ma prière. Merci pour ta fidélité qui ne faillit jamais. Aide-moi à persévérer, à ne pas baisser les bras. Renouvelle ma foi, fortifie mon esprit. Que cette journée soit imprégnée de Ta présence. Sois ma force, mon refuge et ma lumière. Amen.",
+      jeudi: "Seigneur Jésus, je Te confie ce jeudi. Sois ma lumière dans les décisions que je dois prendre. Mets en moi la joie d’aimer sans attendre en retour. Rends-moi sensible à la souffrance des autres. Que je vive cette journée dans la paix, la patience et la foi. Règne en moi, Seigneur. Amen.",
+      vendredi: "Seigneur, aujourd’hui je me tiens devant Toi, conscient de Ton amour immense. En ce vendredi, jour où Tu as donné Ta vie pour moi, je T’offre mes croix, mes douleurs, mes épreuves. Donne-moi un cœur compatissant, plein de miséricorde. Que je sois un instrument de Ta paix aujourd’hui. Amen.",
+      samedi: "Dieu fidèle, je Te rends grâce pour cette fin de semaine. Accorde-moi un cœur reconnaissant et plein de paix. Donne-moi de vivre cette journée dans la joie et le repos. Prépare mon cœur à accueillir Ton jour saint, le dimanche. Remplis ma maison de Ta bénédiction. Amen."
+    };
+
+    const jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const today = new Date();
+    const jour = jours[today.getDay()];
+    document.getElementById("priereTexte").textContent = prières[jour];
+
+    function lirePriere() {
+      const texte = document.getElementById("priereTexte").textContent;
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(texte);
+      utterance.lang = 'fr-FR';
+      synth.speak(utterance);
+    }
+
+    function partager() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Prière du jour',
+          text: document.getElementById("priereTexte").textContent,
+        });
+      } else {
+        alert("Partage non supporté sur ce navigateur.");
+      }
+    }
+
+    function terminer() {
+      alert("Merci pour ce moment de prière. Que votre journée soit remplir de l'esprit Saint! 😊");
+      window.location.href = "../accueil/index.html"
+    }
+  </script>
+
+</body>
+</html>

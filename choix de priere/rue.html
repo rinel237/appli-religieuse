@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prière du jour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 70px;
+      background: linear-gradient(to bottom, #e0f7fa, #fffde7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    
+
+    .contenu {
+      padding: 20px;
+      max-width: 800px;
+    }
+
+    .texte-priere {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    .boutons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .boutons button {
+      padding: 12px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      border-top: 1px solid #ccc;
+    }
+
+    .menu img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+.close-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        text-decoration: none;
+        font-size: 24px;
+        background: #e2c275;
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 6px 6px;
+       
+    }
+
+  </style>
+</head>
+<body>
+
+   <a href="index.html" class="close-btn">❌</a> <br> <br> <br> <br>
+
+  <div class="image" id="imagepriere">
+     <img src="rue.jpg" alt="jour" style="width: 100%; border-radius: 12px; height: 25vh;">
+  </div>
+ 
+  <div class="contenu">
+    <div class="texte-priere" id="priereTexte">
+      Seigneur,
+ Toi qui es Père de tous les enfants du monde,
+ regarde avec amour tes petits qui errent dans les rues,
+ sans toit, sans chaleur, sans bras pour les consoler. <br> <br>
+Ils dorment à même le sol,
+ mangent ce qu’ils trouvent,
+ vivent sans tendresse ni sécurité,
+ et pourtant, ce sont tes enfants. <br> <br>
+Ô Dieu de miséricorde,
+ pose ton regard sur chacun d’eux,
+ connais-les par leur nom,
+ embrasse-les de ta lumière. <br> <br>
+Protège-les des dangers,
+ des violences, de la faim et du froid.
+ Donne-leur des cœurs compatissants sur leur chemin,
+ des âmes généreuses pour les tendre la main.
+Seigneur, inspire les autorités, les familles,
+ les croyants, les passants…
+ pour qu’ils ne ferment plus les yeux,
+ mais deviennent des instruments de ta justice et de ta charité. <br> <br>
+Rends-nous responsables,
+ réveille en nous l’amour vrai et actif. <br>
+Que chaque enfant de la rue découvre un jour
+ la chaleur d’un foyer,
+ la joie d’un repas partagé,
+ et surtout, la dignité qu’il mérite,
+ en tant qu’enfant bien-aimé de Dieu. <br> <br>
+Amen.
+
+    </div>
+
+    <div class="boutons">
+      <button onclick="lirePriere()">▶ Lire à voix haute</button>
+      <button onclick="partager()">📤 Partager la prière</button>
+      <button onclick="terminer()">✔ Terminer</button>
+    </div>
+  </div>
+
+
+  <script>
+
+    function lirePriere() {
+      const texte = document.getElementById("priereTexte").textContent;
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(texte);
+      utterance.lang = 'fr-FR';
+      synth.speak(utterance);
+    }
+
+    function partager() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Prière pour les enfants de la rue',
+          text: document.getElementById("priereTexte").textContent,
+        });
+      } else {
+        alert("Partage non supporté sur ce navigateur.");
+      }
+    }
+
+    function terminer() {
+      alert("Merci pour ce temps de prière🙏");
+      window.location.href = "index.html"
+    }
+  </script>
+
+</body>
+</html>

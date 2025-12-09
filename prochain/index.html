@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prière</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h1 id="titre">PRIERES</h1>
+        <div class="image-section">
+            <img id="image" src="img1.jpg" 
+            alt="Prière"/>
+        <div class="text-overlay">
+            <p id="texte">Prier chaque jour avec meditaplli afin de grandir dans votre vie spirituelle</p>
+
+        </div>
+        </div>
+        <div class="dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+             <span class="dot"></span>
+        </div>
+        <button class="btn" onclick="suivant()">Continuer</button>
+    </div>
+
+    <script>
+        const pages = [
+            {
+                titre: "PRIERES",
+                image: "img1.jpg",
+                texte: "Pris chaque jour avec meditaplli afin de grandir dans votre vie spirituelle"
+            },
+            {
+                titre: "MEDITATION",
+                image: "meditation.jpg",
+                texte: "Médite chaque jour sur la parole de Dieu avec des textes inspirants"
+            },
+            {
+                titre: "LECTURE",
+                image: "lecture.jpg",
+                texte: "Lis un passage de la bible chaque jour pour grandir dans la foi"
+            }  
+        ];
+
+        let index = 0;
+        function suivant(){
+            index++;
+
+            if (index >= pages.length)  {
+                //Redirige vers une autre page
+               window.location.href ="../accueil/index.html";
+                return;
+            }
+            
+            //Met à jour le contenu
+            document.getElementById("titre").textContent = pages[index].titre;
+            document.getElementById("image").src = pages[index].image;
+            document.getElementById("texte").textContent = pages[index].texte;
+
+            //Met à jour les points du carrousel
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === index);
+            });
+
+        }
+    </script>
+</body>
+</html>

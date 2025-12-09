@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choisir la prière</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom,  #00bcd4, #bbdff1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 20px 0;
+      text-align: center;
+      color: #4b0082;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      width: 90%;
+      max-width: 400px;
+      margin-bottom: 80px;
+    }
+
+    .prayer-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #e0f7fa;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .prayer-item:hover {
+      transform: scale(1.05);
+    }
+
+    .prayer-item img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .prayer-item span {
+      padding: 10px;
+      font-weight: bold;
+      color: #00796b;
+      text-align: center;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #b2ebf2;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+    }
+
+    .bottom-nav img {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Choisir la prière</h1>
+
+  <div class="grid">
+    <div class="prayer-item" onclick="window.location.href='malade.html'">
+      <img src="malade.jpg" alt="Pour les malades">
+      <span>Prière pour les malades</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='enceinte.html'">
+      <img src="enceinte.jpg" alt="Pour les malades">
+      <span>Prière pour la femme enceinte</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='nouveau_né.html'">
+      <img src="nouveau.jpg" alt="Pour les malades">
+      <span>Prière pour le nouveau né</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='rue.html'">
+      <img src="rue.jpg" alt="Pour les malades">
+      <span>Prière pour les enfants de la rue</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='paix dans le monde.html'">
+      <img src="paix2.jpg" alt="Pour les malades">
+      <span>Prière pour la paix dans le monde</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='esprit_saint.html'">
+      <img src="esprit_s1.jpg" alt="Pour les malades">
+      <span>Prière à l'esprit Saint</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='conertion_coeurs.html'">
+      <img src="coeur.jpg" alt="Pour les malades">
+      <span>Prière pour la convertion des coeurs🤍</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='confession.html'">
+      <img src="confession.jpg" alt="Pour les malades">
+      <span>Prière de confession</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='paix_coeur.html'">
+      <img src="IMAGE4.jpg" alt="Pour les malades">
+      <span>Prière pour la paix du coeur</span>
+    </div>
+    <div class="prayer-item" onclick="window.location.href='delivrance.html'">
+      <img src="délivrance.jpg" alt="Pour les malades">
+      <span>Prière de délivrance</span>
+    </div>
+  </div> <br> <br>
+
+  <div class="bottom-nav">
+    <img src="icons8_home_64px_4.png" alt="Accueil" onclick="window.location.href='../accueil/index.html'">
+    <img src="icons8_pray_64px_3.png" alt="Prières" onclick="window.location.href='#'">
+    <img src="icons8_shabbat_32px_1.png" alt="Foi" onclick="window.location.href='../choix de méditation/index.html'">
+    <img src="icons8_holy_bible_64px_4.png" alt="Publications" onclick="window.location.href='../Versets insprirant/index.html'">
+    <img src="icons8_note_64px.png" alt="Mon compte" onclick="window.location.href='../mon carnet/index.html'">
+  </div>
+
+</body>
+</html>
